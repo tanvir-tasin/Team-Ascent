@@ -49,11 +49,15 @@ In your Worker's **Settings → Build**, use these values.
 | Setting | Value |
 | --- | --- |
 | Root directory | Repository root (leave blank) |
-| Build command | `npm ci --prefix frontend && NOTEKORI_STATIC_EXPORT=1 npm run build --prefix frontend` |
+| Build command | Leave blank |
 | Deploy command | `npx wrangler deploy` |
+| Build variable `NODE_VERSION` | `22` |
 | Build variable `NEXT_PUBLIC_API_BASE_URL` | Your public HTTPS backend URL ending in `/api/v1` |
 
-The build writes the site to `frontend/out`, which Wrangler serves as static assets.
+`npx wrangler deploy` runs the build command in `wrangler.jsonc`. It installs the
+frontend dependencies, exports the site to `frontend/out`, and deploys those files.
+To check the setup locally without publishing, run `npx wrangler deploy --dry-run`
+from the repository root.
 Set `name` in `wrangler.jsonc` to match your Cloudflare Worker if it differs from
 `notekori`. Deploy the FastAPI app separately using the backend startup steps above
 without `--reload`. Set `FRONTEND_ORIGIN` on the backend to the exact public frontend

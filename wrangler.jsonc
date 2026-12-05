@@ -1,6 +1,9 @@
 {
   "name": "notekori",
   "compatibility_date": "2026-12-05",
+  "build": {
+    "command": "npm ci --prefix frontend && NOTEKORI_STATIC_EXPORT=1 npm run build --prefix frontend"
+  },
   "assets": {
     "directory": "./frontend/out",
     "not_found_handling": "404-page"
