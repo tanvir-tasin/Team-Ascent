@@ -59,7 +59,7 @@ frontend dependencies, exports the site to `frontend/out`, and deploys those fil
 To check the setup locally without publishing, run `npx wrangler deploy --dry-run`
 from the repository root.
 Set `name` in `wrangler.jsonc` to match your Cloudflare Worker if it differs from
-`notekori`. Deploy the FastAPI app separately using the backend startup steps above
+`team-ascent`. Deploy the FastAPI app separately using the backend startup steps above
 without `--reload`. Set `FRONTEND_ORIGIN` on the backend to the exact public frontend
 origin (for example, `https://notekori.example.com`) and configure `GEMMA_API_KEY`
 in the backend environment.

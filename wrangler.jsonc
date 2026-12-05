@@ -1,5 +1,5 @@
 {
-  "name": "notekori",
+  "name": "team-ascent",
   "compatibility_date": "2026-12-05",
   "build": {
     "command": "npm ci --prefix frontend && NOTEKORI_STATIC_EXPORT=1 npm run build --prefix frontend"
