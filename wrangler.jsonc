@@ -1,0 +1,8 @@
+{
+  "name": "notekori",
+  "compatibility_date": "2026-12-05",
+  "assets": {
+    "directory": "./frontend/out",
+    "not_found_handling": "404-page"
+  }
+}

@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  ...(process.env.NOTEKORI_STATIC_EXPORT === "1" && {
+    output: "export",
+    images: { unoptimized: true },
+  }),
 };
 
 export default nextConfig;

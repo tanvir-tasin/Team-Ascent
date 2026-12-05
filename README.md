@@ -42,6 +42,24 @@ npm run dev
 The header shows a live backend status dot, so you will know immediately if the API
 key is missing or the backend is down.
 
+## Deploy the frontend to Cloudflare Workers
+
+In your Worker's **Settings → Build**, use these values.
+
+| Setting | Value |
+| --- | --- |
+| Root directory | Repository root (leave blank) |
+| Build command | `npm ci --prefix frontend && NOTEKORI_STATIC_EXPORT=1 npm run build --prefix frontend` |
+| Deploy command | `npx wrangler deploy` |
+| Build variable `NEXT_PUBLIC_API_BASE_URL` | Your public HTTPS backend URL ending in `/api/v1` |
+
+The build writes the site to `frontend/out`, which Wrangler serves as static assets.
+Set `name` in `wrangler.jsonc` to match your Cloudflare Worker if it differs from
+`notekori`. Deploy the FastAPI app separately using the backend startup steps above
+without `--reload`. Set `FRONTEND_ORIGIN` on the backend to the exact public frontend
+origin (for example, `https://notekori.example.com`) and configure `GEMMA_API_KEY`
+in the backend environment.
+
 ---
 
 ## Getting an API key
