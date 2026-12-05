@@ -1,5 +1,8 @@
 # NoteKori
 
+- [Live frontend](https://team-ascent1.tanvirtasinofficial.workers.dev)
+- [Live backend](https://team-ascent-3.onrender.com)
+
 Turn a photo of a classroom whiteboard into an interactive study workspace: structured
 notes, an easy Bangla explanation, corrected code, an animated mind map, flashcards,
 a quiz, highlights, and Markdown / PDF export.
